@@ -11,6 +11,7 @@ class ResourcesManager
 {
 public:
 	static ResourcesManager* instance();
+	static void destroy_instance();
 
 	void load();
 

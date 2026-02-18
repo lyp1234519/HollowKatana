@@ -2,7 +2,19 @@
 
 StateMachine::StateMachine() = default;
 
-StateMachine::~StateMachine() = default;
+StateMachine::~StateMachine()
+{
+	for (auto& it : state_pool)
+	{
+		auto* ptr = it.second;
+		if (ptr!=nullptr)
+		{
+			delete ptr;
+		}
+	}
+
+	state_pool.clear();
+}
 
 void StateMachine::on_update(float delta)
 {

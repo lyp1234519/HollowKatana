@@ -114,7 +114,6 @@ protected:
 	CollisionBox* hurt_box = nullptr;								// 受击碰撞箱
 	AnimationGroup* current_animation = nullptr;					// 当前角色动画
 	std::unordered_map<std::string, AnimationGroup> animation_pool;	// 角色动画池
-
 };
 
 #endif // !_CHARACTER_H_

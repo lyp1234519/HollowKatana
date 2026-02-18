@@ -13,6 +13,15 @@ CharacterManager* CharacterManager::instance()
 	return manager;
 }
 
+void CharacterManager::destory_instance()
+{
+	if (manager != nullptr)
+	{
+		delete manager;
+		manager = nullptr;
+	}
+}
+
 void CharacterManager::on_input(const ExMessage& msg)
 {
 	player->on_input(msg);
@@ -37,4 +46,11 @@ CharacterManager::CharacterManager()
 	player = new Player();
 }
 
-CharacterManager::~CharacterManager() = default;
+CharacterManager::~CharacterManager()
+{
+	delete player;
+	delete enemy;
+
+	player = nullptr;
+	enemy = nullptr;
+}

@@ -12,6 +12,7 @@ public:
 
 public:
 	static BulletTimeManager* instance();
+	static void destroy_instance();
 
 	void post_process();
 	void set_status(Status status);

@@ -12,6 +12,14 @@ BulletTimeManager* BulletTimeManager::instance()
 	return manager;
 }
 
+void BulletTimeManager::destroy_instance()
+{
+	if (manager != nullptr)
+	{
+		delete manager;
+	}
+}
+
 void BulletTimeManager::post_process()
 {
 	DWORD* buffer = GetImageBuffer();

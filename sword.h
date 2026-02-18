@@ -27,7 +27,6 @@ private:
 	Animation animation;
 	bool is_valid = true;
 	CollisionBox* collision_box = nullptr;
-
 };
 
 #endif // !_SWORD_H_

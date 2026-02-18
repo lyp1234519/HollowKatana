@@ -7,6 +7,7 @@ class CharacterManager
 {
 public:
 	static CharacterManager* instance();
+	static void destory_instance();
 
 	Character* get_enemy()
 	{
@@ -31,7 +32,6 @@ private:
 private:
 	CharacterManager();
 	~CharacterManager();
-
 };
 
 #endif // !_CHARACTER_MANAGER_H_

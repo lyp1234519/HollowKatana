@@ -13,6 +13,15 @@ CollisionManager* CollisionManager::instance()
 	return manager;
 }
 
+void CollisionManager::destory_instance()
+{
+	if (manager != nullptr)
+	{
+		delete manager;
+		manager = nullptr;
+	}
+}
+
 CollisionBox* CollisionManager::create_collision_box()
 {
 	CollisionBox* collision_box = new CollisionBox();
@@ -70,4 +79,16 @@ void CollisionManager::on_debug_render()
 
 CollisionManager::CollisionManager() = default;
 
-CollisionManager::~CollisionManager() = default;
+CollisionManager::~CollisionManager()
+{
+	for (auto& it : collision_box_list)
+	{
+		auto* ptr = it;
+		if (ptr != nullptr)
+		{
+			delete ptr;
+			ptr = nullptr;
+		}
+	}
+	collision_box_list.clear();
+}

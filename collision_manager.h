@@ -9,6 +9,7 @@ class CollisionManager
 {
 public:
 	static CollisionManager* instance();
+	static void destory_instance();
 
 	CollisionBox* create_collision_box();
 	void destroy_collision_box(CollisionBox* collision_box);

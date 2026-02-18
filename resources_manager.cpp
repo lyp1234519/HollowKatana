@@ -73,6 +73,15 @@ ResourcesManager* ResourcesManager::instance()
 	return manager;
 }
 
+void ResourcesManager::destroy_instance()
+{
+	if (manager != nullptr)
+	{
+		delete manager;
+		manager = nullptr;
+	}
+}
+
 void ResourcesManager::load()
 {
 	for (const auto& info : image_info_list)
@@ -165,7 +174,29 @@ IMAGE* ResourcesManager::find_image(const std::string& id) const
 
 ResourcesManager::ResourcesManager() = default;
 
-ResourcesManager::~ResourcesManager() = default;
+ResourcesManager::~ResourcesManager()
+{
+	for (auto& it : image_pool)
+	{
+		auto* ptr = it.second;
+		if (ptr != nullptr)
+		{
+			delete ptr;
+		}
+	}
+
+	for (auto& it : atlas_pool)
+	{
+		auto* ptr = it.second;
+		if (ptr != nullptr)
+		{
+			delete ptr;
+		}
+	}
+
+	image_pool.clear();
+	atlas_pool.clear();
+}
 
 void ResourcesManager::flip_image(IMAGE* src_image, IMAGE* dst_image, int num_h)
 {

@@ -107,5 +107,10 @@ int WINAPI WinMain
 
 	EndBatchDraw();
 
+	ResourcesManager::destroy_instance();
+	CharacterManager::destory_instance();
+	BulletTimeManager::destroy_instance();
+	CollisionManager::destory_instance();
+
     return 0;
 }
